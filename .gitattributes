@@ -1,0 +1,17 @@
+# Default: normalize text files to LF in the repo and on checkout
+* text=auto eol=lf
+
+# Explicitly enforce LF for shell scripts and config files
+*.sh text eol=lf
+*.bash text eol=lf
+*.env* text eol=lf
+.npmrc text eol=lf
+.nvmrc text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Keep Windows batch/PowerShell scripts on CRLF if you ever add them
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

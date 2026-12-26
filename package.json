@@ -1,0 +1,14 @@
+{
+  "name": "drop-in-code-hygiene",
+  "description": "Drop-in code hygiene tooling setup for enterprise engineering teams. Works with JavaScript, TypeScript, Markdown, JSON, Yaml files using Node and Git. Minimal, easy to customise, it just works.",
+  "version": "1.0.0",
+  "type": "module",
+  "private": "true",
+  "scripts": {
+    "format:check": "prettier . --check",
+    "format:write": "prettier . --write"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

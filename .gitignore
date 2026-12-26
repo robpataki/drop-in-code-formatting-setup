@@ -1,0 +1,16 @@
+# Folders
+node_modules
+temp
+dist
+build
+coverage
+storybook-static
+
+# Files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env*
+!.env.template
+!.env.example

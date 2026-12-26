@@ -1,0 +1,9 @@
+pre-commit:
+  piped: true
+  commands:
+    test:
+      priority: 1
+      run: npm run test:tools
+    format:
+      priority: 2
+      run: npm run format:check

@@ -75,9 +75,11 @@ These are the 4 major editor config options, which Prettier maps automatically i
 
 ## File walkthrough
 
+In this section I will walk through each and every file in this repo to provide context on what they do and why they matter.
+
 `.gitattributes`:
 
-Windows causes a lot of noise with line endings, which can easily be mitigated by telling git to enforce the team's choice of line endings consistently to all file types.
+Windows can cause a lot of noise when line ending characters are not configured properly in a project. Mitigate any future problems by telling git to enforce the team's choice of line endings consistently to all file types.
 
 ```text
 # Default: normalize text files to LF in the repo and on checkout
@@ -98,6 +100,33 @@ Windows causes a lot of noise with line endings, which can easily be mitigated b
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 ```
+
+Unfortunately for Windows users an extra step is required – they have to manually call `git config --local core.autocrlf false` to make sure no CRLF is accidentally forced on files, which would create a lot of noise for the team.
+
+I don't like to ask anyone to remember to do anything manually, and it is enough to one person to forget to run it, and git commits showing useless CRLF file changes will become the whole team's problem very quickly. Let's automate this step instead.
+
+The `package.json` file contains a simple `preinstall` script, which gets invoked automatically before the `npm install` command kicks off:
+
+```json
+{
+  "scripts": {
+    "preinstall": "npm run test:tools && ./tools/git-autocrlf.sh",
+    "test:tools": "npm run test:tools:shell && npm run test:tools:node",
+    "test:tools:shell": "bats -r tools",
+    "test:tools:node": "node --test tools/**/*.test.mjs"
+  },
+  "devDependencies": {
+    "bats": "^1.13.0"
+  }
+}
+```
+
+The `preinstall` script does 2 things:
+
+1. run `npm run test:tools` command, which kicks off the shell and node js script unit tests
+2. run `./tools/git-autocrlf.sh` to set git's local `core.autocrlf` to `false`
+
+This setup uses `bats` to run the shell script tests, and `Node` with the experimental `--test` flag to run the Node js script tests. These run very fast and keep the team's confidence high in the tooling's hygiene.
 
 `.gitignore`:
 
@@ -121,8 +150,6 @@ Thumbs.db
 !.env.template
 !.env.example
 ```
-
-> **Note:** 2 git commands need to run, later we'll add a script to do it automatically.
 
 `.editorconfig`:
 

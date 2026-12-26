@@ -1,0 +1,151 @@
+// Design token maps (compiled by Sass, then bridged into CSS custom properties)
+$button-tokens: (
+  font-sans: (
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif,
+  ),
+  radius-md: 0.5rem,
+  focus-ring: #93c5fd,
+  disabled-bg: #e2e8f0,
+  disabled-text: #94a3b8,
+);
+
+$button-variants: (
+  primary: (
+    bg: var(--token-color-primary, #2563eb),
+    bg-hover: var(--token-color-primary-hover, #1d4ed8),
+    bg-active: var(--token-color-primary-active, #1e40af),
+    color: var(--token-color-on-primary, #ffffff),
+    border: transparent,
+  ),
+  secondary: (
+    bg: var(--token-color-secondary-bg, #f1f5f9),
+    bg-hover: var(--token-color-secondary-hover, #e2e8f0),
+    bg-active: var(--token-color-secondary-active, #cbd5e1),
+    color: var(--token-color-secondary-text, #0f172a),
+    border: var(--token-color-secondary-border, #cbd5e1),
+  ),
+);
+
+$button-sizes: (
+  sm: (
+    padding-y: 0.375rem,
+    padding-x: var(--token-space-sm, 0.75rem),
+    font-size: 0.875rem,
+  ),
+  md: (
+    padding-y: var(--token-space-xs, 0.5rem),
+    padding-x: var(--token-space-md, 1rem),
+    font-size: 0.9375rem,
+  ),
+  lg: (
+    padding-y: var(--token-space-sm, 0.75rem),
+    padding-x: var(--token-space-lg, 1.25rem),
+    font-size: 1rem,
+  ),
+);
+
+@keyframes ds-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ds-button {
+  --btn-bg: #{map-get(map-get($button-variants, primary), bg)};
+  --btn-bg-hover: #{map-get(map-get($button-variants, primary), bg-hover)};
+  --btn-bg-active: #{map-get(map-get($button-variants, primary), bg-active)};
+  --btn-color: #{map-get(map-get($button-variants, primary), color)};
+  --btn-border: #{map-get(map-get($button-variants, primary), border)};
+  --btn-padding-y: #{map-get(map-get($button-sizes, md), padding-y)};
+  --btn-padding-x: #{map-get(map-get($button-sizes, md), padding-x)};
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--token-space-xs, 0.5rem);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--token-radius-md, #{map-get($button-tokens, radius-md)});
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  font-family: var(--token-font-sans, #{map-get($button-tokens, font-sans)});
+  font-size: map-get(map-get($button-sizes, md), font-size);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 100ms ease,
+    box-shadow 150ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--btn-bg-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--btn-bg-active);
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid
+      var(--token-color-focus-ring, #{map-get($button-tokens, focus-ring)});
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(
+      --token-color-disabled-bg,
+      #{map-get($button-tokens, disabled-bg)}
+    );
+    border-color: transparent;
+    color: var(
+      --token-color-disabled-text,
+      #{map-get($button-tokens, disabled-text)}
+    );
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @each $name, $palette in $button-variants {
+    &--#{$name} {
+      --btn-bg: #{map-get($palette, bg)};
+      --btn-bg-hover: #{map-get($palette, bg-hover)};
+      --btn-bg-active: #{map-get($palette, bg-active)};
+      --btn-color: #{map-get($palette, color)};
+      --btn-border: #{map-get($palette, border)};
+    }
+  }
+
+  @each $name, $scale in $button-sizes {
+    &--#{$name} {
+      --btn-padding-y: #{map-get($scale, padding-y)};
+      --btn-padding-x: #{map-get($scale, padding-x)};
+      font-size: map-get($scale, font-size);
+    }
+  }
+
+  &--loading {
+    color: transparent;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      animation: ds-button-spin 650ms linear infinite;
+    }
+  }
+}

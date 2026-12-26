@@ -1,0 +1,109 @@
+name: Build, Lint & Deploy Button Component
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/components/Button/**"
+      - ".github/workflows/deploy-button-lib.yml"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        type: choice
+        default: staging
+        options:
+          - staging
+          - production
+
+concurrency:
+  group: deploy-${{ github.ref }}-${{ inputs.environment || 'default' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+env:
+  NODE_VERSION: "22"
+  COMPONENT_DIR: src/components/Button
+
+jobs:
+  quality:
+    name: ESLint & Prettier Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Prettier check (including YAML & stylesheets)
+        run: >
+          npx prettier --check "${{ env.COMPONENT_DIR }}/**/*.{js,jsx,ts,tsx,css,scss}" ".github/workflows/*.yml"
+
+      - name: Run ESLint on React 19 ESM Button files
+        run: npx eslint "${{ env.COMPONENT_DIR }}/**/*.{js,jsx,ts,tsx}" --max-warnings=0
+
+  build:
+    name: Build ESM & Stylesheets
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & bundle component
+        run: |
+          npx tsc --noEmit
+          npm run build:button
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: button-dist
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    name: Deploy Component Package
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment || 'production' }}
+      url: ${{ steps.publish.outputs.deployment_url }}
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: button-dist
+          path: dist/
+
+      - name: Publish / deploy artifact
+        id: publish
+        env:
+          DEPLOY_TOKEN: ${{ secrets.REGISTRY_DEPLOY_TOKEN }}
+        run: |
+          echo "Deploying dist/ to ${{ inputs.environment || 'production' }}..."
+          echo "deployment_url=https://registry.example.internal/packages/button" >> "$GITHUB_OUTPUT"

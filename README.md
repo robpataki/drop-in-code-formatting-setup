@@ -8,7 +8,7 @@ If you like what you see just copy and paste the files and get building cool thi
 
 ## Driving principles
 
-**The following principles shape the setup in this repo:**
+**The following principles shape my setup in this repo:**
 
 1. Code and prose hygiene greatly affects our ability to perceive information without unecessary barriers. Even when file formatting in a code base doesn't reflect a persons' own preference for quotes and indent styles, consistent and well documented formatting standards lower barriers in ways that make reading easier: our brain spends less time and energy on looking for structure and patterns to build familiarity and find an entry point in a document or code snippet, before it can start focusing on the fun parts - the intent, the logic and the functionality.
 2. Treat documentation and tooling (such as automation scripts) primary citizens of the code base and demand the same high hygiene standards from them as the app's production code. Markdown files are now driving agentic output as well as documenting intent, decisions and standards. Deployment configuration and validation checking scripts all play an important part in the codebase and should be readable and clean.
@@ -101,29 +101,32 @@ Windows can cause a lot of noise when line ending characters are not configured 
 *.ps1 text eol=crlf
 ```
 
-Unfortunately for Windows users an extra step is required – they have to manually call `git config --local core.autocrlf false` to make sure no CRLF is accidentally forced on files, which would create a lot of noise for the team.
+Unfortunately Windows users are required to take an extra step – they have to manually call `git config --local core.autocrlf false`. This is to make sure no CRLF accidentally forces its way into git, which would create a lot of noise for the team and keep everyone busy playing end of line wack-a-mole.
 
-I don't like to ask anyone to remember to do anything manually, and it is enough to one person to forget to run it, and git commits showing useless CRLF file changes will become the whole team's problem very quickly. Let's automate this step instead.
+I don't like to ask anyone to remember manual steps, and it is enough for a single person to forget about it, so let's automate this step for the team.
 
 The `package.json` file contains a simple `preinstall` script, which gets invoked automatically before the `npm install` command kicks off:
 
 ```json
 {
+  // ...
   "scripts": {
     "preinstall": "npm run test:tools && ./tools/git-autocrlf.sh",
     "test:tools": "npm run test:tools:shell && npm run test:tools:node",
     "test:tools:shell": "bats -r tools",
     "test:tools:node": "node --test tools/**/*.test.mjs"
+    // ...
   },
   "devDependencies": {
     "bats": "^1.13.0"
+    // ...
   }
 }
 ```
 
 The `preinstall` script does 2 things:
 
-1. run `npm run test:tools` command, which kicks off the shell and node js script unit tests
+1. run `npm run test:tools` command, which kicks off the Shell and Node script unit tests
 2. run `./tools/git-autocrlf.sh` to set git's local `core.autocrlf` to `false`
 
 This setup uses `bats` to run the shell script tests, and `Node` with the experimental `--test` flag to run the Node js script tests. These run very fast and keep the team's confidence high in the tooling's hygiene.
@@ -215,10 +218,12 @@ The the `package.json` file defines Prettier as a development dependency, and it
 {
   // ...
   "scripts": {
+    // ...
     "format:check": "prettier . --check",
     "format:write": "prettier . --write"
   },
   "devDependencies": {
+    // ...
     "prettier": "^3.10.3"
   }
 }
@@ -261,7 +266,7 @@ npm run format:write
   "editor.insertSpaces": true,
   "editor.rulers": [80],
   "editor.wordWrapColumn": 80,
-  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrap": "bounded",
   "editor.wrappingIndent": "same",
   "[markdown]": {
     "editor.wordWrap": "bounded"

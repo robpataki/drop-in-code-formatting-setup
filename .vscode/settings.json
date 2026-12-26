@@ -10,8 +10,8 @@
   "editor.insertSpaces": true,
   "editor.rulers": [80],
   "editor.wordWrapColumn": 80,
-  "editor.wordWrap": "wordWrapColumn",
-  "editor.wrappingIndent": "same",
+  "editor.wordWrap": "bounded",
+  "editor.wrappingIndent": "indent",
   "[markdown]": {
     "editor.wordWrap": "bounded"
   }

@@ -1,10 +1,261 @@
 # Drop-in code hygiene setup
 
-Drop-in code hygiene tooling setup for enterprise engineering teams. Works with JavaScript, TypeScript, Markdown, JSON, Yaml files using Node and Git.
+Drop-in code hygiene tooling setup for enterprise engineering teams.
 
-## Questions
+Personal preferences differ (they are personal and they are preferences after all), but having worked on many enterprise projects with both small and large teams I believe consistency and solid foundations are a lot more important than getting every single team member to agree on every single tool configuration rule.
 
-1. Is version locking tools important? If so, how to lock them?
+If you like what you see just copy and paste the files and get building cool things. If you don't like what you see, you can still copy and paste the files and tweak the configuration. I made sure this set up is clean and simple, so you know where to change what to tailor it to your and your team's needs.
+
+## Driving principles
+
+**The following principles shape the setup in this repo:**
+
+1. Code and prose hygiene greatly affects our ability to perceive information without unecessary barriers. Even when file formatting in a code base doesn't reflect a persons' own preference for quotes and indent styles, consistent and well documented formatting standards lower barriers in ways that make reading easier: our brain spends less time and energy on looking for structure and patterns to build familiarity and find an entry point in a document or code snippet, before it can start focusing on the fun parts - the intent, the logic and the functionality.
+2. Treat documentation and tooling (such as automation scripts) primary citizens of the code base and demand the same high hygiene standards from them as the app's production code. Markdown files are now driving agentic output as well as documenting intent, decisions and standards. Deployment configuration and validation checking scripts all play an important part in the codebase and should be readable and clean.
+3. Every file should read, save and execute the exact same way for every team member and coding agent on every major operating system, IDE and environment. A developer working on Windows shouldn't accidentally introduce CRLF line endings to files, and they should be able to run every shell script that works on macOS machines and linux boxes in the pipeline without having to even thing about it.
+4. Engineers and coding agents are treated the same way from the onboarding perspective, and they are both held against the same high level of code hygiene scrutiny
+
+## A typical project
+
+**A typical enterprise codebase will contain the following:**
+
+- Markdown documents
+- Configuration via JSON and Yaml (local and CI pipeline)
+- Client-side JavaScript and TypeScript
+- Stylesheets
+- Server-side JavaScript and TypeScript
+- Tests (unit, component, e2e)
+- Custom automation via Node and shell scripts
+- Git hooks
+- Agent harness
+
+**File formats used in these projects:**
+
+- Markdown (`.md`)
+- JSON (`.json`)
+- Yaml (`.yaml`, `.yml`)
+- JavaScript (`.js`, `.mjs`)
+- TypeScript (`.ts`, `.mts`)
+- CSS and Sass (`.css`, `.scss`)
+- Shell (`.sh`)
+- React (`.jsx`, `.tsx`)
+- HTML (`.html`)
+
+**Assumed development and deployment tools:**
+
+- **Git:** version control
+- **Node:** JavaScript runtime
+- **NPM:** Node package manager and script runner
+- **GitHub:** CI pipeline
+- **VS Code:** Code editor
+
+## Code hygiene tools
+
+- **Prettier:** file formatting
+- **ESLint:** catch syntax errors and bugs
+
+## Format settings
+
+My approach to this problem is simple: use a standards-driven, well documented approach that results in a consistent output for everyone in every environment on every operating system - both humans and coding agents.
+
+- **End of line character:** LF (line feed), not CR (carriage return) and definitely not CRLF (carriage return and line feed)
+- **Indentation style:** spaces, not tabs
+- **Indentation size:** 2, not 4
+- **Preferred line length:** 80
+
+These are the 4 major editor config options, which Prettier maps automatically internally (and coincidentally use the default values which my team and I prefer to use on our projects).
+
+**The setup is built from the ground-up:**
+
+1. At the foundation we have a clean `.editorconfig` file sitting the root folder. Despite editor config is somewhat limited, it is supported by most code editors and Prettier automatically loads and uses the core settings from this file.
+2. ESLint checks the codebase for bugs and syntax related issues but it is strictly not touching formatting. That's Prettier's job.
+3. Prettier is responsible for formatting. ESLint is configured to make sure it doesn't breach its own **syntax and bug** barrier and leaves formatting to Prettier.
+
+---
+
+## File walkthrough
+
+`.gitattributes`:
+
+Windows causes a lot of noise with line endings, which can easily be mitigated by telling git to enforce the team's choice of line endings consistently to all file types.
+
+```text
+# Default: normalize text files to LF in the repo and on checkout
+* text=auto eol=lf
+
+# Explicitly enforce LF for shell scripts and config files
+*.sh text eol=lf
+*.bash text eol=lf
+*.env* text eol=lf
+.npmrc text eol=lf
+.nvmrc text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Keep Windows batch/PowerShell scripts on CRLF if you ever add them
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+```
+
+`.gitignore`:
+
+Code hygiene starts with a strategic decision that defines which files should end up under version control, and which files should be excluded.
+
+```text
+# Folders
+node_modules
+temp
+dist
+build
+coverage
+storybook-static
+
+# Files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env*
+!.env.template
+!.env.example
+```
+
+> **Note:** 2 git commands need to run, later we'll add a script to do it automatically.
+
+`.editorconfig`:
+
+```text
+# Stop the editor from looking for .editorconfig files in the parent directories
+root = true
+
+[*]
+# Non-configurable Prettier behaviors
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Configurable Prettier behaviors
+end_of_line = lf
+indent_style = space
+indent_size = 2
+max_line_length = 80
+```
+
+`prettier.config.mjs`:
+
+Prettier automatically loads `.editorconfig` and uses 4 of them to initialise its own settings. Prettier properties should be identical to the `.editorconfig` options in most repos.
+
+```js
+const config = {
+  // .editorconfig option map
+  endOfLine: 'lf',
+  useTabs: false,
+  tabWidth: 2,
+  printWidth: 80,
+
+  // Sensible Front-end JavaScript defaults
+  singleQuote: true,
+  trailingComma: 'all',
+  proseWrap: 'never',
+};
+
+export default config;
+```
+
+I kept the mapped Prettier properties in the config file to make it easy to see how Prettier maps the `.editorconfig` options to its own properties. This Prettier config mirrors the `.editorconfig` options, so if you don't see the value in this, feel free to remove lines 2-6 of the config.
+
+`.prettierignore`:
+
+We only want to run formatting checks and enforcement on our own source code, so we tell Prettier to ignore everything else.
+
+```text
+# Folders
+node_modules
+temp
+dist
+build
+coverage
+storybook-static
+```
+
+`package.json`:
+
+The the `package.json` file defines Prettier as a development dependency, and it defines two Prettier formatting scripts (check and write) that you can run from the CLI using NPM or other Node package managers.
+
+```json
+{
+  // ...
+  "scripts": {
+    "format:check": "prettier . --check",
+    "format:write": "prettier . --write"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
+```
+
+At this point you have the editor config and Prettier set up, and you can run the prettier scripts:
+
+**To install Prettier, run:**
+
+```bash
+npm i
+```
+
+**Check formatting in your code base, run:**
+
+```bash
+npm run format:check
+```
+
+**To enforce formatting in your code base, run:**
+
+```bash
+npm run format:write
+```
+
+---
+
+`.vscode/settings.json`:
+
+```json
+{
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.detectIndentation": false,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.rulers": [80],
+  "editor.wordWrapColumn": 80,
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wrappingIndent": "same",
+  "[markdown]": {
+    "editor.wordWrap": "bounded"
+  }
+}
+```
+
+`.vscode/extensions.json`:
+
+```json
+{ "recommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"] }
+```
+
+---
+
+- **Prose wrap:** TBA (Markdown, MDX and YAML prose only) [link](https://prettier.io/docs/options#prose-wrap)
+- **Quotes:** HTML attributes, CSS and SCSS, JSON uses double quotes, everything else uses single quotes
+- **Trailing commas:** `true` by default
+- **Bracket spacing:** `"all"`
+- **Object wrap:** `preserve` JavaScript and JSON objects wrap into multiple lines for better readability [link](https://prettier.io/docs/options#object-wrap)
+- **Arrow function parentheses:** `always` on for TypeScript, `avoid` for JavaScript [link](https://prettier.io/docs/options#arrow-function-parentheses)
 
 ## Map of formatting options
 

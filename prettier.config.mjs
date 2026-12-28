@@ -1,27 +1,18 @@
 const config = {
-  // .editorconfig option map
+  // .editorconfig options mapped
   endOfLine: 'lf',
   useTabs: false,
   tabWidth: 2,
   printWidth: 80,
 
-  // Sensible Front-end JavaScript defaults
+  // Sensible defaults
   singleQuote: true,
   trailingComma: 'all',
   proseWrap: 'never',
   embeddedLanguageFormatting: 'auto',
-
   overrides: [
     {
-      files: [
-        '**/*.css',
-        '**/*.scss',
-        '**/*.html',
-        '**/*.html',
-        '**/*.yml',
-        '**/*.yaml',
-        '**/*.json',
-      ],
+      files: ['*.(?:s|)css', '*.y(?:a|)ml', '*.html', '*.astro', '*.json'],
       options: {
         singleQuote: false,
       },

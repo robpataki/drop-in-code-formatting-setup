@@ -10,11 +10,23 @@ const config = {
   trailingComma: 'all',
   proseWrap: 'never',
   embeddedLanguageFormatting: 'auto',
+
+  // Plugins
+  plugins: ['prettier-plugin-sh'],
+
+  // Overrides
   overrides: [
     {
       files: ['*.(?:s|)css', '*.y(?:a|)ml', '*.html', '*.astro', '*.json'],
       options: {
         singleQuote: false,
+      },
+    },
+    {
+      files: '*.bats',
+      options: {
+        parser: 'sh',
+        variant: 8,
       },
     },
   ],

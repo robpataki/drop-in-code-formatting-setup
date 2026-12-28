@@ -15,6 +15,7 @@
   "devDependencies": {
     "bats": "^1.13.0",
     "lefthook": "^2.3.3",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "prettier-plugin-sh": "^0.21.0"
   }
 }

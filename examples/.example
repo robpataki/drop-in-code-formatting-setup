@@ -1,0 +1,9 @@
+# Comment
+folder-one
+folder-two
+folder-three
+**/*.blah
+
+# And another comment
+.file*
+!.file.template

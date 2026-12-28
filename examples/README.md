@@ -2,6 +2,8 @@
 
 Please note that the files in the `examples` folder are purely for testing purposes. Don't expect them to run in the browser, they only exist to provide a way to text how the Prettier and ESLint configuration works.
 
+Use these files to verify if the Prettier and ESLint configuration is picked up in your IDE or when running the CLI commands.
+
 ## List of example files
 
 | File name      | Format type                  |

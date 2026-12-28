@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Sample Item",
+  "active": true,
+  "price": 19.99,
+  "tags": ["test", "sample", "json"],
+  "metadata": {
+    "createdBy": "qa",
+    "version": 1
+  }
+}

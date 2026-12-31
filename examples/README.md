@@ -1,6 +1,6 @@
 # Example files
 
-Please note that the files in the `examples` folder are purely for testing purposes. Don't expect them to run in the browser, they only exist to provide a way to text how the code hygiene configuration works.
+The files in the `examples` folder are purely there for testing purposes.
 
 ## List of example files
 

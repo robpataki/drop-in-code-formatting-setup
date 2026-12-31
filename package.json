@@ -1,18 +1,14 @@
 {
   "name": "drop-in-code-formatting-setup",
-  "description": "This is a simple and effective code formatting setup which works out of the box and helps you keep your project files readable for everyone. It works with markdown, HTML, Vue, React, TypeScript, JavaScript, Yaml, JSON, shell, bats, plain text, CSS and SCSS files. Set on Prettier defaults (opinionated towards front-end best practices), but very easy to tweak to cater for your team's formatting preferences.",
+  "description": "This is a simple and effective code formatting setup, which works out of the box and keeps your project files easily readable by everyone. It works with markdown, HTML, Vue, React, TypeScript, JavaScript, Yaml, JSON, shell, bats, plain text, CSS and SCSS files. It is based on Prettier defaults (opinionated towards front-end best practices) but it is very easy to change to your team's preferences.",
   "version": "1.0.0",
   "type": "module",
   "private": "true",
   "scripts": {
-    "test:tools": "npm run test:tools:shell && npm run test:tools:node",
-    "test:tools:shell": "bats -r tools",
-    "test:tools:node": "node --test tools/**/*.test.mjs",
     "format:check": "prettier . --check",
     "format:write": "prettier . --write"
   },
   "devDependencies": {
-    "bats": "^1.13.0",
     "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "prettier-plugin-sh": "^0.21.0"

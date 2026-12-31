@@ -1,6 +1,6 @@
 {
-  "name": "code-hygiene-formatting",
-  "description": "Drop-in code hygiene tooling setup for enterprise engineering teams. Works with JavaScript, TypeScript, Markdown, JSON, Yaml files using Node and Git. Minimal, easy to customise, it just works.",
+  "name": "drop-in-code-formatting-setup",
+  "description": "This is a simple and effective code formatting setup which works out of the box and helps you keep your project files readable for everyone. It works with markdown, HTML, Vue, React, TypeScript, JavaScript, Yaml, JSON, shell, bats, plain text, CSS and SCSS files. Set on Prettier defaults (opinionated towards front-end best practices), but very easy to tweak to cater for your team's formatting preferences.",
   "version": "1.0.0",
   "type": "module",
   "private": "true",

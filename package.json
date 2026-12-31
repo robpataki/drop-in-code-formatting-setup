@@ -1,11 +1,10 @@
 {
-  "name": "drop-in-code-hygiene",
+  "name": "code-hygiene-formatting",
   "description": "Drop-in code hygiene tooling setup for enterprise engineering teams. Works with JavaScript, TypeScript, Markdown, JSON, Yaml files using Node and Git. Minimal, easy to customise, it just works.",
   "version": "1.0.0",
   "type": "module",
   "private": "true",
   "scripts": {
-    "preinstall": "npm run test:tools && ./tools/git-autocrlf.sh",
     "test:tools": "npm run test:tools:shell && npm run test:tools:node",
     "test:tools:shell": "bats -r tools",
     "test:tools:node": "node --test tools/**/*.test.mjs",

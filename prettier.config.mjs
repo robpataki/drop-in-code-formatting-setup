@@ -1,5 +1,5 @@
 const config = {
-  // .editorconfig options mapped
+  // Map .editorconfig options
   endOfLine: 'lf',
   useTabs: false,
   tabWidth: 2,

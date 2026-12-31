@@ -4,6 +4,20 @@ This is a simple and effective code formatting setup, which works out of the box
 
 The tools and techniques in this repo solve problems I have experienced on various enterprise projects – problems which normally don't seem important until they cause confusion and cost time for the entire team. I like to get ahead of these issues, and I hope you will find this setup useful in your team's projects.
 
+## What you get
+
+Code formatting that makes sense for the most popular web development formats.
+
+A setup that most developers and coding agents already happily use.
+
+This setup makes sure that your project files are formatted exactly the same way, no matter who touched what file on what operating system – developer or coding agent.
+
+VS Code settings make the developer experience awesome - files are automatically formatted on save. Other compatible editors work also.
+
+A pre-commit hook runs a formatting check automatically on staged file changes to make sure the checks run when needed and they run fast.
+
+An automatic formatting check runs in your CI – exactly [like this one](https://github.com/robpataki/drop-in-code-formatting-setup/actions/runs/53031187685/job/164207739242#step:5:7).
+
 ## Supported file formats
 
 The setup works with most file formats a typical ECMAScript-driven web app project uses:

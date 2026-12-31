@@ -110,6 +110,6 @@ format:
     - if: $CI_COMMIT_BRANCH
 ```
 
-## Formatting scenarios
+## Formatting scenarios
 
 The [SCENARIOS document](./SCENARIOS.md) contains the key developer and coding agent scenarios and edge cases this setup caters for.

@@ -11,7 +11,7 @@
   "editor.rulers": [80],
   "editor.wordWrapColumn": 80,
   "editor.wordWrap": "bounded",
-  "editor.wrappingIndent": "indent",
+  "editor.wrappingIndent": "same",
   "[markdown]": {
     "editor.wordWrap": "bounded"
   }

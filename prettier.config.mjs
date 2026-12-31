@@ -1,23 +1,30 @@
 const config = {
-  // Map .editorconfig options
+  // Map .editorconfig options to Prettier properties
   endOfLine: 'lf',
   useTabs: false,
   tabWidth: 2,
   printWidth: 80,
 
-  // Sensible defaults
+  // Set sensible defaults
   singleQuote: true,
   trailingComma: 'all',
   proseWrap: 'never',
   embeddedLanguageFormatting: 'auto',
 
-  // Plugins
+  // Add shell support via plugin
   plugins: ['prettier-plugin-sh'],
 
-  // Overrides
+  // Override sensible defaults as appropriate
   overrides: [
     {
-      files: ['*.(?:s|)css', '*.y(?:a|)ml', '*.html', '*.astro', '*.json'],
+      files: [
+        '*.y(?:a|)ml',
+        '*.json',
+        '*.html',
+        '*.vue',
+        '*.astro',
+        '*.(?:s|)css',
+      ],
       options: {
         singleQuote: false,
       },

@@ -106,7 +106,7 @@ format:
     - npm ci --cache .npm --prefer-offline
     - npm run format:check
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 ```
 

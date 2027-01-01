@@ -45,10 +45,6 @@ Markup, JSON and Yaml uses double quotes, everything else use single quotes.
 
 Line endings (a.k.a. end of line characters) are defined in the Git configuration, `EditorConfig`, and the VS Code settings. All major operating systems (Windows, macOS, Linux) format the project's files exactly same way.
 
-## How to customise
-
-TBA
-
 ## How to use
 
 ### Step 1 – Copy the files into your project
